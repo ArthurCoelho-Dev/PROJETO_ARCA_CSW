@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Adoção - ARCA</title>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <span id="nome-usuario" class="header-nome"></span>
+        </div>
+    </header>
+    <aside id="sidebar">
+        <button id="close-sidebar" aria-label="Fechar menu">&times;</button>
+        <nav>
+            <a href="index.html">&#8962; Home</a>
+            <a href="adocao.html" class="active">&#9825; Adoção</a>
+            <a href="agendamento.html">&#9635; Agendamento</a>
+            <a href="denuncia.html">&#9888; Denúncia</a>
+            <a href="configuracao.html">&#9881; Configuração</a>
+            <a href="#">&#9685; Ouvidoria</a>
+            <a href="perfil.html" class="sidebar-perfil">&#9711; Perfil</a>
+        </nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+    <main>
+        <section class="welcome"><h1>Adoção</h1></section>
+        <div class="filter-bar">
+            <button class="btn-filtrar" id="btn-abrir-filtros">FILTRAR &#9663;</button>
+        </div>
+        <div id="painel-filtros" class="filtros" hidden>
+            <div class="filtro-grupo">
+                <p class="filtro-label">Espécie</p>
+                <div class="filtro-opcoes">
+                    <label class="filtro-chip"><input type="checkbox" name="especie" value="cachorro"> Cachorro</label>
+                    <label class="filtro-chip"><input type="checkbox" name="especie" value="gato"> Gato</label>
+                </div>
+            </div>
+            <div class="filtro-grupo">
+                <p class="filtro-label">Porte</p>
+                <div class="filtro-opcoes">
+                    <label class="filtro-chip"><input type="checkbox" name="porte" value="pequeno"> Pequeno</label>
+                    <label class="filtro-chip"><input type="checkbox" name="porte" value="medio"> Médio</label>
+                    <label class="filtro-chip"><input type="checkbox" name="porte" value="grande"> Grande</label>
+                </div>
+            </div>
+            <div class="filtro-grupo">
+                <p class="filtro-label">Idade</p>
+                <div class="filtro-opcoes">
+                    <label class="filtro-chip"><input type="checkbox" name="idade" value="filhote"> Filhote</label>
+                    <label class="filtro-chip"><input type="checkbox" name="idade" value="adulto"> Adulto</label>
+                </div>
+            </div>
+            <div class="filtro-grupo">
+                <p class="filtro-label">Sexo</p>
+                <div class="filtro-opcoes">
+                    <label class="filtro-chip"><input type="checkbox" name="sexo" value="macho"> Macho</label>
+                    <label class="filtro-chip"><input type="checkbox" name="sexo" value="femea"> Fêmea</label>
+                </div>
+            </div>
+            <div class="filtro-grupo">
+                <p class="filtro-label">Localização (bairro em Serra)</p>
+                <input type="text" class="filtro-input" placeholder="Ex: Carapina, Laranjeiras...">
+            </div>
+            <p class="filtro-contador" id="filtro-contador">6 animais com esses filtros</p>
+            <button class="btn-aplicar" id="btn-aplicar-filtros">Aplicar Filtros</button>
+            <button class="btn-limpar" id="btn-limpar-filtros">Limpar todos os filtros</button>
+        </div>
+        <section class="grade-animais">
+            <a href="animal.html?id=rex" class="animal-card">
+                <div class="animal-foto"><img src="Media/Rex.webp" alt="Rex"></div>
+                <div class="animal-info"><strong>Rex</strong><span>Cachorro · Médio</span></div>
+            </a>
+            <a href="animal.html?id=mel" class="animal-card">
+                <div class="animal-foto"><img src="Media/Gato.webp" alt="Mel"></div>
+                <div class="animal-info"><strong>Mel</strong><span>Gata · Pequena</span></div>
+            </a>
+            <a href="animal.html?id=bolinha" class="animal-card">
+                <div class="animal-foto"><img src="Media/Dog.webp" alt="Bolinha"></div>
+                <div class="animal-info"><strong>Bolinha</strong><span>Cachorro · Grande</span></div>
+            </a>
+            <a href="animal.html?id=luna" class="animal-card">
+                <div class="animal-foto"><img src="Media/Outro gato.webp" alt="Luna"></div>
+                <div class="animal-info"><strong>Luna</strong><span>Gata · Filhote</span></div>
+            </a>
+            <a href="animal.html?id=thor" class="animal-card">
+                <div class="animal-foto"><img src="Media/Caramelo.webp" alt="Thor"></div>
+                <div class="animal-info"><strong>Thor</strong><span>Cachorro · Grande</span></div>
+            </a>
+            <a href="animal.html?id=nina" class="animal-card">
+                <div class="animal-foto"><img src="Media/Bob.webp" alt="Nina"></div>
+                <div class="animal-info"><strong>Nina</strong><span>Cachorra · Pequena</span></div>
+            </a>
+        </section>
+    </main>
+    <nav class="bottom-nav">
+        <a href="index.html"><span>&#8962;</span>Home</a>
+        <a href="adocao.html" class="active"><span>&#9825;</span>Adoção</a>
+        <a href="agendamento.html"><span>&#9635;</span>Agend.</a>
+        <a href="denuncia.html"><span>&#9888;</span>Denúncia</a>
+    </nav>
+    <script src="JS/javascript.js"></script>
+</body>
+</html>

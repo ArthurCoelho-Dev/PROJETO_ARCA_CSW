@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Adoções - ONG ARCA</title>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <span id="nome-usuario" class="header-nome"></span>
+        </div>
+    </header>
+    <aside id="sidebar">
+        <button id="close-sidebar">&times;</button>
+        <nav>
+            <a href="ong.html">&#8962; Painel</a>
+            <a href="ong-animais.html">&#9825; Animais</a>
+            <a href="ong-adocoes.html" class="active">&#9825; Adoções</a>
+            <a href="ong-denuncias.html">&#9888; Denúncias</a>
+            <a href="configuracao.html">&#9881; Configuração</a>
+            <a href="perfil.html" class="sidebar-perfil">&#9711; Perfil</a>
+        </nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+    <main>
+        <a href="ong.html" class="voltar">&#8592; Painel</a>
+        <p class="pagina-titulo">Solicitações de Adoção</p>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Pendentes</p>
+            <div class="painel-item">
+                <div class="painel-info"><strong>João Silva</strong><span>Quer adotar: Rex · Enviado 20/05/2026</span></div>
+                <div class="painel-acoes"><button class="btn-aceitar" onclick="aprovar(this)">Aprovar</button><button class="btn-recusar" onclick="recusar(this)">Recusar</button></div>
+            </div>
+            <div class="painel-item">
+                <div class="painel-info"><strong>Ana Costa</strong><span>Quer adotar: Luna · Enviado 19/05/2026</span></div>
+                <div class="painel-acoes"><button class="btn-aceitar" onclick="aprovar(this)">Aprovar</button><button class="btn-recusar" onclick="recusar(this)">Recusar</button></div>
+            </div>
+            <div class="painel-item" style="border-bottom:none;">
+                <div class="painel-info"><strong>Carlos Melo</strong><span>Quer adotar: Thor · Enviado 18/05/2026</span></div>
+                <div class="painel-acoes"><button class="btn-aceitar" onclick="aprovar(this)">Aprovar</button><button class="btn-recusar" onclick="recusar(this)">Recusar</button></div>
+            </div>
+        </div>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Concluídas</p>
+            <div class="painel-item">
+                <div class="painel-info"><strong>Fernanda Lima</strong><span>Adotou: Mel · 05/05/2026</span></div>
+                <span class="status-badge status-concluido">Concluída</span>
+            </div>
+            <div class="painel-item" style="border-bottom:none;">
+                <div class="painel-info"><strong>Roberto Dias</strong><span>Adotou: Bolinha · 01/05/2026</span></div>
+                <span class="status-badge status-concluido">Concluída</span>
+            </div>
+        </div>
+    </main>
+    <nav class="bottom-nav">
+        <a href="ong.html"><span>&#8962;</span>Painel</a>
+        <a href="ong-animais.html"><span>&#9825;</span>Animais</a>
+        <a href="ong-adocoes.html" class="active"><span>&#9635;</span>Adoções</a>
+        <a href="ong-denuncias.html"><span>&#9888;</span>Denúncias</a>
+    </nav>
+    <script src="JS/javascript.js"></script>
+</body>
+</html>

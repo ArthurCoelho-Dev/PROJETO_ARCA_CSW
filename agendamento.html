@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Agendamento - ARCA</title>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <a href="perfil.html" class="header-icon" id="icone-perfil">?</a>
+        </div>
+    </header>
+
+    <aside id="sidebar">
+        <button id="close-sidebar">&times;</button>
+        <nav></nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+
+    <main id="tela-form">
+        <p class="pagina-titulo">Agendamento</p>
+
+        <div class="grupo">
+            <label>Tipo do animal</label>
+            <select>
+                <option>Cachorro</option>
+                <option>Gato</option>
+                <option>Outro</option>
+            </select>
+        </div>
+
+        <div class="grupo">
+            <label>Selecione a data</label>
+            <input type="date">
+        </div>
+
+        <div class="grupo">
+            <label>Tipo de atendimento</label>
+            <div class="radio-bloco">
+                <label><input type="radio" name="atend" value="vacinacao"> Vacinação</label>
+                <label><input type="radio" name="atend" value="castracao" checked> Castração</label>
+                <label><input type="radio" name="atend" value="veterinario"> Veterinário</label>
+            </div>
+        </div>
+
+        <button class="btn-principal" onclick="irParaRevisao()">Enviar</button>
+    </main>
+
+    <main id="tela-revisao" style="display:none;">
+        <a href="#" class="voltar" onclick="voltarForm(); return false;">&#8592; Voltar</a>
+        <p style="color:var(--texto-suave);margin-bottom:16px;">Confirme as informações abaixo:</p>
+
+        <div style="background:var(--branco);border:1px solid var(--borda);border-radius:var(--raio);padding:20px;margin-bottom:24px;font-size:0.95rem;line-height:2;">
+            <p><strong>Animal:</strong> Cachorro</p>
+            <p><strong>Atendimento:</strong> Castração</p>
+            <p><strong>Local:</strong> UVZ Carapina – Av. Central, 800</p>
+            <p><strong>Data e horário:</strong> 13/06/2026 às 14:30</p>
+        </div>
+
+        <button class="btn-principal" style="background:none;border:1.5px solid var(--borda);color:var(--texto);margin-bottom:12px;" onclick="voltarForm()">Corrigir</button>
+        <a href="agendamento-confirmacao.html" class="btn-principal">Confirmar</a>
+    </main>
+
+    <nav class="bottom-nav"></nav>
+
+    <script src="JS/javascript.js"></script>
+</body>
+</html>

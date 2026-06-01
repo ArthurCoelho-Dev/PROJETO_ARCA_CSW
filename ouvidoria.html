@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Ouvidoria - ARCA</title>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <a href="perfil.html" class="header-icon" id="icone-perfil">?</a>
+        </div>
+    </header>
+
+    <aside id="sidebar">
+        <button id="close-sidebar">&times;</button>
+        <nav></nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+
+    <main>
+        <section class="welcome">
+            <h1>Ouvidoria</h1>
+            <p>Canal oficial de comunicação do Programa ARCA com o cidadão.</p>
+        </section>
+
+        <div class="secao-card">
+            <p class="secao-card-titulo">Contato Direto</p>
+
+            <div class="ouvidoria-item">
+                <div class="ouvidoria-icone">&#128222;</div>
+                <div class="ouvidoria-info">
+                    <strong>Telefone</strong>
+                    <span>(27) 3291-5040</span>
+                    <span class="config-sub">Seg. a Sex. das 8h às 17h</span>
+                </div>
+            </div>
+
+            <div class="ouvidoria-item">
+                <div class="ouvidoria-icone">&#128222;</div>
+                <div class="ouvidoria-info">
+                    <strong>Emergências Animais</strong>
+                    <span>0800 283 1515</span>
+                    <span class="config-sub">Atendimento 24 horas, todos os dias</span>
+                </div>
+            </div>
+
+            <div class="ouvidoria-item">
+                <div class="ouvidoria-icone">&#9993;</div>
+                <div class="ouvidoria-info">
+                    <strong>E-mail</strong>
+                    <span>arca@serra.es.gov.br</span>
+                    <span class="config-sub">Resposta em até 5 dias úteis</span>
+                </div>
+            </div>
+
+            <div class="ouvidoria-item" style="border-bottom:none;">
+                <div class="ouvidoria-icone">&#127760;</div>
+                <div class="ouvidoria-info">
+                    <strong>Site oficial</strong>
+                    <span>programaarca.serra.es.gov.br</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="secao-card">
+            <p class="secao-card-titulo">Endere&#231;o F&#237;sico</p>
+            <div class="ouvidoria-item" style="border-bottom:none;">
+                <div class="ouvidoria-icone">&#128205;</div>
+                <div class="ouvidoria-info">
+                    <strong>Sede do Programa ARCA</strong>
+                    <span>Av. Talma Rodrigues Ribeiro, 5.416</span>
+                    <span>Portal de Jacaraípe, Serra – ES</span>
+                    <span>CEP: 29173-795</span>
+                    <span class="config-sub">Seg. a Sex. das 8h às 17h</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="secao-card">
+            <p class="secao-card-titulo">Redes Sociais</p>
+            <div class="ouvidoria-item">
+                <div class="ouvidoria-icone">&#128247;</div>
+                <div class="ouvidoria-info">
+                    <strong>Instagram</strong>
+                    <span>@programaarca.serra</span>
+                </div>
+            </div>
+            <div class="ouvidoria-item" style="border-bottom:none;">
+                <div class="ouvidoria-icone">&#128241;</div>
+                <div class="ouvidoria-info">
+                    <strong>WhatsApp</strong>
+                    <span>(27) 99831-4102</span>
+                    <span class="config-sub">Apenas mensagens · Seg. a Sex. das 8h às 17h</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="secao-card">
+            <p class="secao-card-titulo">Enviar Mensagem</p>
+
+            <div id="ouvidoria-form" style="padding:14px 16px 16px;">
+                <div class="grupo" style="padding:0;">
+                    <label>Assunto</label>
+                    <select id="ouv-assunto">
+                        <option value="">Selecione</option>
+                        <option>Reclamação</option>
+                        <option>Sugestão</option>
+                        <option>Elogio</option>
+                        <option>Solicitação de informação</option>
+                        <option>Denúncia</option>
+                    </select>
+                </div>
+
+                <div class="grupo" style="padding:0;">
+                    <label>Nome (opcional)</label>
+                    <input type="text" id="ouv-nome" placeholder="Seu nome completo">
+                </div>
+
+                <div class="grupo" style="padding:0;">
+                    <label>E-mail para retorno (opcional)</label>
+                    <input type="email" id="ouv-email" placeholder="seu@email.com">
+                </div>
+
+                <div class="grupo" style="padding:0;">
+                    <label>Mensagem</label>
+                    <textarea id="ouv-mensagem" placeholder="Descreva sua solicitação ou mensagem..."></textarea>
+                </div>
+
+                <button class="btn-principal" style="width:100%;" onclick="enviarOuvidoria()">Enviar Mensagem</button>
+            </div>
+
+            <div id="ouvidoria-sucesso" hidden class="tela-sucesso" style="padding:28px 0;">
+                <div class="sucesso-icone">&#10003;</div>
+                <h2 style="margin-top:16px;">Mensagem enviada!</h2>
+                <p style="color:var(--texto-suave);margin:10px 0 24px;">Seu protocolo é <strong id="ouv-protocolo"></strong>.<br>Responderemos em até 5 dias úteis.</p>
+                <button class="btn-principal" style="max-width:200px;margin:0 auto;" onclick="novaOuvidoria()">Nova mensagem</button>
+            </div>
+        </div>
+
+        <div class="secao-card" style="margin-bottom:8px;">
+            <p class="secao-card-titulo">Hor&#225;rio de Funcionamento</p>
+            <div class="ouvidoria-horario">
+                <div class="horario-linha">
+                    <span>Segunda a Sexta</span>
+                    <span>08:00 – 17:00</span>
+                </div>
+                <div class="horario-linha">
+                    <span>S&#225;bado</span>
+                    <span>08:00 – 12:00</span>
+                </div>
+                <div class="horario-linha">
+                    <span>Domingo e Feriados</span>
+                    <span>Fechado</span>
+                </div>
+                <div class="horario-linha" style="border-bottom:none;">
+                    <span>Emerg&#234;ncias (0800)</span>
+                    <span>24h / 7 dias</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav"></nav>
+
+    <script src="JS/javascript.js"></script>
+    <script>
+        function enviarOuvidoria() {
+            const assunto  = document.getElementById('ouv-assunto').value;
+            const mensagem = document.getElementById('ouv-mensagem').value.trim();
+            if (!assunto || !mensagem) {
+                alert('Selecione um assunto e escreva sua mensagem.');
+                return;
+            }
+            const protocolo = '#OUV-' + Math.floor(Math.random() * 90000 + 10000) + '-2026';
+            document.getElementById('ouv-protocolo').textContent = protocolo;
+            document.getElementById('ouvidoria-form').hidden    = true;
+            document.getElementById('ouvidoria-sucesso').hidden = false;
+        }
+
+        function novaOuvidoria() {
+            document.getElementById('ouv-assunto').value   = '';
+            document.getElementById('ouv-nome').value      = '';
+            document.getElementById('ouv-email').value     = '';
+            document.getElementById('ouv-mensagem').value  = '';
+            document.getElementById('ouvidoria-form').hidden    = false;
+            document.getElementById('ouvidoria-sucesso').hidden = true;
+        }
+    </script>
+</body>
+</html>

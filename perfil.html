@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Perfil - ARCA</title>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <span id="nome-usuario" class="header-nome"></span>
+        </div>
+    </header>
+    <aside id="sidebar">
+        <button id="close-sidebar">&times;</button>
+        <nav>
+            <a href="index.html">&#8962; Home</a>
+            <a href="adocao.html">&#9825; Adoção</a>
+            <a href="agendamento.html">&#9635; Agendamento</a>
+            <a href="denuncia.html">&#9888; Denúncia</a>
+            <a href="configuracao.html">&#9881; Configuração</a>
+            <a href="#">&#9685; Ouvidoria</a>
+            <a href="perfil.html" class="sidebar-perfil active">&#9711; Perfil</a>
+        </nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+    <main>
+        <div class="perfil-header">
+            <div class="perfil-avatar">&#9711;</div>
+            <div>
+                <p class="perfil-nome" id="perfil-nome-texto">Carregando...</p>
+                <p class="perfil-email" id="perfil-usuario-texto"></p>
+            </div>
+        </div>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Minha Conta</p>
+            <div class="secao-item">Meus Agendamentos <span>&#8250;</span></div>
+            <div class="secao-item">Minhas Denúncias <span>&#8250;</span></div>
+            <div class="secao-item">Animais Favoritos <span>&#8250;</span></div>
+        </div>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Configurações</p>
+            <div class="secao-item" onclick="window.location.href='configuracao.html'">Configurações gerais <span>&#8250;</span></div>
+            <div class="secao-item" style="border-bottom:none;">Notificações <span>&#8250;</span></div>
+        </div>
+        <button class="btn-sair" onclick="sair()">Sair da conta</button>
+    </main>
+    <nav class="bottom-nav">
+        <a href="index.html"><span>&#8962;</span>Home</a>
+        <a href="adocao.html"><span>&#9825;</span>Adoção</a>
+        <a href="agendamento.html"><span>&#9635;</span>Agend.</a>
+        <a href="denuncia.html"><span>&#9888;</span>Denúncia</a>
+    </nav>
+    <script src="JS/javascript.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            var nomeEl = document.getElementById('perfil-nome-texto');
+            var userEl = document.getElementById('perfil-usuario-texto');
+            var usuarioData = sessionStorage.getItem('arca-usuario');
+            
+            if (usuarioData) {
+                var usuario = JSON.parse(usuarioData);
+                if (nomeEl) nomeEl.textContent = usuario.nome || 'Usuário';
+                if (userEl) userEl.textContent = 'Perfil: ' + usuario.usuario;
+            } else {
+                if (nomeEl) nomeEl.textContent = 'Usuário';
+                if (userEl) userEl.textContent = 'Não autenticado';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Home - ARCA</title>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <a href="perfil.html" class="header-icon" id="icone-perfil" aria-label="Perfil">?</a>
+        </div>
+    </header>
+
+    <aside id="sidebar">
+        <button id="close-sidebar">&times;</button>
+        <nav></nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+
+    <main>
+        <section class="welcome">
+            <h1>Feed de Notícias</h1>
+            <p id="saudacao-usuario">Acompanhe as novidades do programa ARCA.</p>
+        </section>
+
+        <section class="feed">
+
+            <article class="card">
+                <div>
+                    <time>20/05/2026</time>
+                    <h2>Animal Resgatado</h2>
+                    <p>Cachorro resgatado na fábrica pela equipe.</p>
+                </div>
+                <div class="card-img">
+                    <img src="Media/Resgate.webp" alt="Resgate">
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <time>10/05/2026</time>
+                    <h2>Adoções</h2>
+                    <p>36 adoções realizadas através do projeto ARCA.</p>
+                </div>
+                <div class="card-img">
+                    <img src="Media/fg245895.jpg" alt="Adoções">
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <time>30/05/2026</time>
+                    <h2>Agendamentos</h2>
+                    <p>Nova unidade pronta para realizar a vacinação do seu animalzinho.</p>
+                </div>
+                <div class="card-img">
+                    <img src="Media/Castração.webp" alt="Vacinação">
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <nav class="bottom-nav"></nav>
+
+    <script src="JS/javascript.js"></script>
+</body>
+</html>

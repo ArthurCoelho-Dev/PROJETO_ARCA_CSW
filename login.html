@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Login - ARCA</title>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <span></span>
+            <span class="logo">ARCA</span>
+            <span></span>
+        </div>
+    </header>
+    <main>
+        <div class="form-login">
+            <label class="label-sistema">SISTEMA WEB</label>
+            <span class="logo-grande">ARCA</span>
+            <p class="subtitulo">Cuidar faz parte de quem somos</p>
+            <p id="erro-login" class="erro-login" hidden>Usuário ou senha incorretos.</p>
+            <div class="grupo">
+                <label for="campo-usuario">Usuário</label>
+                <input type="text" id="campo-usuario" placeholder="tutor, candidato, ong, prefeitura">
+            </div>
+            <div class="grupo">
+                <label for="campo-senha">Senha</label>
+                <input type="password" id="campo-senha" placeholder="••••••••••••">
+            </div>
+            <div class="link-senha"><a href="#">Esqueci minha senha</a></div>
+            <button class="btn-principal" id="btn-entrar">Entrar</button>
+            <p class="rodape-form">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+        </div>
+    </main>
+    <script src="JS/javascript.js"></script>
+</body>
+</html>

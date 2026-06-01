@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Denúncia - ARCA</title>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <span id="nome-usuario" class="header-nome"></span>
+        </div>
+    </header>
+    <aside id="sidebar">
+        <button id="close-sidebar">&times;</button>
+        <nav>
+            <a href="index.html">&#8962; Home</a>
+            <a href="adocao.html">&#9825; Adoção</a>
+            <a href="agendamento.html">&#9635; Agendamento</a>
+            <a href="denuncia.html" class="active">&#9888; Denúncia</a>
+            <a href="configuracao.html">&#9881; Configuração</a>
+            <a href="#">&#9685; Ouvidoria</a>
+            <a href="perfil.html" class="sidebar-perfil">&#9711; Perfil</a>
+        </nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+    <main>
+        <p class="pagina-titulo">DENÚNCIA &#9888;</p>
+        <a href="index.html" class="voltar">&#8592; voltar</a>
+        <div class="grupo">
+            <label>QUAL ANIMAL?</label>
+            <div class="check-lista">
+                <label><input type="checkbox" name="animal" value="cachorro"> Cachorro</label>
+                <label><input type="checkbox" name="animal" value="gato"> Gato</label>
+                <label><input type="checkbox" name="animal" value="coelho"> Coelho</label>
+                <label><input type="checkbox" name="animal" value="capivara"> Capivara</label>
+                <label><input type="checkbox" name="animal" value="outros"> Outros...</label>
+            </div>
+        </div>
+        <div class="grupo">
+            <label>Endereço</label>
+            <input type="text" placeholder="Rua, Bairro...">
+        </div>
+        <div class="grupo">
+            <label>Descreva o ocorrido</label>
+            <textarea placeholder="Escreva aqui..."></textarea>
+        </div>
+        <a href="denuncia-confirmacao.html" class="btn-principal">Enviar Denúncia</a>
+    </main>
+    <nav class="bottom-nav">
+        <a href="index.html"><span>&#8962;</span>Home</a>
+        <a href="adocao.html"><span>&#9825;</span>Adoção</a>
+        <a href="agendamento.html"><span>&#9635;</span>Agend.</a>
+        <a href="denuncia.html" class="active"><span>&#9888;</span>Denúncia</a>
+    </nav>
+    <script src="JS/javascript.js"></script>
+</body>
+</html>

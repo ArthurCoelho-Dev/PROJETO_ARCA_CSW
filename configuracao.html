@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Configuração - ARCA</title>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <button id="menu-toggle">&#9776;</button>
+            <span class="logo">ARCA</span>
+            <span id="nome-usuario" class="header-nome"></span>
+        </div>
+    </header>
+    <aside id="sidebar">
+        <button id="close-sidebar">&times;</button>
+        <nav>
+            <a href="index.html">&#8962; Home</a>
+            <a href="adocao.html">&#9825; Adoção</a>
+            <a href="agendamento.html">&#9635; Agendamento</a>
+            <a href="denuncia.html">&#9888; Denúncia</a>
+            <a href="configuracao.html" class="active">&#9881; Configuração</a>
+            <a href="#">&#9685; Ouvidoria</a>
+            <a href="perfil.html" class="sidebar-perfil">&#9711; Perfil</a>
+        </nav>
+    </aside>
+    <div id="sidebar-overlay"></div>
+    <main>
+        <p class="pagina-titulo">Configuração</p>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Conta</p>
+            <div class="config-item">
+                <div class="config-texto"><span class="config-label">Nome</span><span class="config-valor">Maria Silva</span></div>
+                <a href="#" class="config-editar">Editar</a>
+            </div>
+            <div class="config-item">
+                <div class="config-texto"><span class="config-label">E-mail</span><span class="config-valor">maria@email.com</span></div>
+                <a href="#" class="config-editar">Editar</a>
+            </div>
+            <div class="config-item">
+                <div class="config-texto"><span class="config-label">Senha</span><span class="config-valor">••••••••</span></div>
+                <a href="#" class="config-editar">Alterar</a>
+            </div>
+            <div class="config-item" style="border-bottom:none;">
+                <div class="config-texto"><span class="config-label">CPF</span><span class="config-valor">***.456.***-12</span></div>
+            </div>
+        </div>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Notificações</p>
+            <label class="config-check">
+                <div class="config-texto"><span class="config-label">Lembretes de agendamento</span><span class="config-sub">Aviso 1 dia antes do seu agendamento</span></div>
+                <input type="checkbox" checked><span class="toggle-visual"></span>
+            </label>
+            <label class="config-check">
+                <div class="config-texto"><span class="config-label">Novos animais para adoção</span><span class="config-sub">Quando um novo animal for cadastrado</span></div>
+                <input type="checkbox" checked><span class="toggle-visual"></span>
+            </label>
+            <label class="config-check">
+                <div class="config-texto"><span class="config-label">Atualização de denúncias</span><span class="config-sub">Progresso das suas denúncias enviadas</span></div>
+                <input type="checkbox" checked><span class="toggle-visual"></span>
+            </label>
+            <label class="config-check" style="border-bottom:none;">
+                <div class="config-texto"><span class="config-label">Novidades e campanhas</span><span class="config-sub">Informativos gerais do programa ARCA</span></div>
+                <input type="checkbox"><span class="toggle-visual"></span>
+            </label>
+        </div>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Privacidade</p>
+            <label class="config-check">
+                <div class="config-texto"><span class="config-label">Denúncias anônimas por padrão</span><span class="config-sub">Seu nome não será exibido ao denunciar</span></div>
+                <input type="checkbox" checked><span class="toggle-visual"></span>
+            </label>
+            <label class="config-check" style="border-bottom:none;">
+                <div class="config-texto"><span class="config-label">Compartilhar localização</span><span class="config-sub">Usado para sugerir animais e postos próximos</span></div>
+                <input type="checkbox"><span class="toggle-visual"></span>
+            </label>
+        </div>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Acessibilidade</p>
+            <label class="config-check">
+                <div class="config-texto"><span class="config-label">Texto grande</span><span class="config-sub">Aumenta o tamanho das letras no app</span></div>
+                <input type="checkbox"><span class="toggle-visual"></span>
+            </label>
+            <label class="config-check" style="border-bottom:none;">
+                <div class="config-texto"><span class="config-label">Alto contraste</span><span class="config-sub">Melhora a visibilidade das cores</span></div>
+                <input type="checkbox"><span class="toggle-visual"></span>
+            </label>
+        </div>
+        <div class="secao-card">
+            <p class="secao-card-titulo">Sobre</p>
+            <div class="config-item"><span class="config-label">Versão do app</span><span class="config-sub">1.0.0</span></div>
+            <div class="config-item"><span class="config-label">Termos de uso</span><a href="#" class="config-editar">Ver &#8250;</a></div>
+            <div class="config-item" style="border-bottom:none;"><span class="config-label">Política de privacidade</span><a href="#" class="config-editar">Ver &#8250;</a></div>
+        </div>
+        <button class="btn-sair" onclick="sair()">Sair da conta</button>
+    </main>
+    <nav class="bottom-nav">
+        <a href="index.html"><span>&#8962;</span>Home</a>
+        <a href="adocao.html"><span>&#9825;</span>Adoção</a>
+        <a href="agendamento.html"><span>&#9635;</span>Agend.</a>
+        <a href="denuncia.html"><span>&#9888;</span>Denúncia</a>
+    </nav>
+    <script src="JS/javascript.js"></script>
+</body>
+</html>
