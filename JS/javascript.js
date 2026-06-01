@@ -73,17 +73,17 @@ function aplicarSidebar(usuario) {
         ],
         ong: [
             { href: 'ong.html',         icon: '⌂', label: 'Painel ONG' },
-            { href: 'adocao.html',      icon: '♡', label: 'Animais Cadastrados' },
-            { href: 'denuncia.html',    icon: '⚠', label: 'Denúncias Recebidas' },
+            { href: 'ong-adocoes.html',      icon: '♡', label: 'Animais Cadastrados' },
+            { href: 'ong-denuncias.html',    icon: '⚠', label: 'Denúncias Recebidas' },
             { href: 'ouvidoria.html',   icon: '◱', label: 'Ouvidoria' },
             { href: 'configuracao.html',icon: '⚙', label: 'Configuração' },
             { href: 'perfil.html',      icon: '○', label: usuario.nome, classe: 'sidebar-perfil' }
         ],
         prefeitura: [
             { href: 'prefeitura.html',  icon: '⌂', label: 'Painel Admin' },
-            { href: 'adocao.html',      icon: '♡', label: 'Adoções' },
-            { href: 'agendamento.html', icon: '▣', label: 'Agendamentos' },
-            { href: 'denuncia.html',    icon: '⚠', label: 'Denúncias' },
+            { href: 'prefeitura-usuarios.html',      icon: '♡', label: 'Usuarios' },
+            { href: 'prefeitura-agendamentos.html', icon: '▣', label: 'Agendamentos' },
+            { href: 'prefeitura-denuncias.html',    icon: '⚠', label: 'Denúncias' },
             { href: 'ouvidoria.html',   icon: '◱', label: 'Ouvidoria' },
             { href: 'configuracao.html',icon: '⚙', label: 'Configuração' },
             { href: 'perfil.html',      icon: '○', label: usuario.nome, classe: 'sidebar-perfil' }
@@ -119,15 +119,15 @@ function aplicarBottomNav(usuario) {
         ],
         ong: [
             { href: 'ong.html',         icon: '⌂', label: 'Painel' },
-            { href: 'adocao.html',      icon: '♡', label: 'Animais' },
-            { href: 'denuncia.html',    icon: '⚠', label: 'Denúncias' },
-            { href: 'perfil.html',      icon: '○', label: 'Perfil' }
+            { href: 'ong-adocoes.html',      icon: '♡', label: 'Adoções' },
+            { href: 'ong-denuncias.html',    icon: '⚠', label: 'Denúncias' },
+            { href: 'ong-animais.html',      icon: '○', label: 'Animais' }
         ],
         prefeitura: [
             { href: 'prefeitura.html',  icon: '⌂', label: 'Painel' },
-            { href: 'adocao.html',      icon: '♡', label: 'Adoções' },
-            { href: 'denuncia.html',    icon: '⚠', label: 'Denúncias' },
-            { href: 'perfil.html',      icon: '○', label: 'Perfil' }
+            { href: 'prefeitura-denuncias.html',      icon: '♡', label: 'Denúncias' },
+            { href: 'prefeitura-usuarios.html',    icon: '⚠', label: 'Usuarios' },
+            { href: 'prefeitura-agendamentos.html',      icon: '○', label: 'Agendamentos' }
         ]
     };
 
