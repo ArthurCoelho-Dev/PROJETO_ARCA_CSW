@@ -383,3 +383,200 @@ function voltarForm() {
     document.getElementById('tela-revisao').style.display = 'none';
     document.getElementById('tela-form').style.display = 'block';
 }
+
+
+var ANIMAIS_FIXOS_PADRAO = [
+    { id: 'fixo-rex',     nome: 'Rex',     especie: 'Cachorro', porte: 'Médio',   descricao: 'Cachorro enérgico e amigável, resgatado das ruas e totalmente recuperado.' },
+    { id: 'fixo-mel',     nome: 'Mel',     especie: 'Gato',     porte: 'Pequeno', descricao: 'Gatinha dócil e carinhosa, ideal para apartamentos.' },
+    { id: 'fixo-bolinha', nome: 'Bolinha', especie: 'Cachorro', porte: 'Grande',  descricao: 'Cão grande e brincalhão, adora crianças e outros animais.' },
+    { id: 'fixo-luna',    nome: 'Luna',    especie: 'Gato',     porte: 'Pequeno', descricao: 'Filhote curiosa e ativa, busca um lar com paciência e carinho.' },
+    { id: 'fixo-thor',    nome: 'Thor',    especie: 'Cachorro', porte: 'Grande',  descricao: 'Cão leal e protetor, precisa de tutor experiente e paciente.' },
+    { id: 'fixo-nina',    nome: 'Nina',    especie: 'Cachorro', porte: 'Pequeno', descricao: 'Cachorra pequena e cheia de vida, perfeita para apartamento.' }
+];
+
+var LS_KEY      = 'arca-animais';
+var LS_MIGRADO  = 'arca-animais-migrado';
+
+function lerLS() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; } catch(e) { return []; }
+}
+function salvarLS(lista) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(lista)); } catch(e) {}
+}
+
+function migrarAnimaisFixos() {
+    if (localStorage.getItem(LS_MIGRADO)) return;
+    var lista = lerLS();
+    var idsExistentes = lista.map(function(a) { return a.id; });
+    for (var i = 0; i < ANIMAIS_FIXOS_PADRAO.length; i++) {
+        if (idsExistentes.indexOf(ANIMAIS_FIXOS_PADRAO[i].id) === -1) {
+            lista.unshift(ANIMAIS_FIXOS_PADRAO[i]);
+        }
+    }
+    salvarLS(lista);
+    localStorage.setItem(LS_MIGRADO, '1');
+}
+
+function cadastrarAnimal() {
+    var nome  = document.getElementById('novo-nome').value.trim();
+    var esp   = document.getElementById('nova-especie').value;
+    var porte = document.getElementById('novo-porte').value;
+    var desc  = document.getElementById('nova-descricao').value.trim();
+    var msg   = document.getElementById('msg-cadastro');
+
+    if (!nome || !esp || !porte || !desc) { alert('Preencha todos os campos.'); return; }
+
+    var lista = lerLS();
+    lista.push({ id: 'a' + Date.now(), nome: nome, especie: esp, porte: porte, descricao: desc });
+    salvarLS(lista);
+
+    document.getElementById('novo-nome').value      = '';
+    document.getElementById('nova-especie').value   = '';
+    document.getElementById('novo-porte').value     = '';
+    document.getElementById('nova-descricao').value = '';
+
+    msg.hidden = false;
+    setTimeout(function() { msg.hidden = true; }, 3000);
+    renderizarLista();
+}
+
+function renderizarLista() {
+    var container = document.getElementById('lista-animais-ls');
+    if (!container) return;
+
+    var lista = lerLS();
+    if (lista.length === 0) {
+        container.innerHTML = '<p style="color:#888;font-size:14px;padding:8px 0;">Nenhum animal cadastrado ainda.</p>';
+        return;
+    }
+
+    var html = '';
+    for (var i = 0; i < lista.length; i++) {
+        var a = lista[i];
+        var borda = (i === lista.length - 1) ? ' style="border-bottom:none;"' : '';
+        html +=
+            '<div class="painel-item" id="item-' + a.id + '"' + borda + '>' +
+                '<div class="painel-info">' +
+                    '<strong>' + escapeHtml(a.nome) + '</strong>' +
+                    '<span>' + escapeHtml(a.especie) + ' · ' + escapeHtml(a.porte) + ' · Disponível</span>' +
+                '</div>' +
+                '<div class="painel-acoes">' +
+                    '<button class="btn-aceitar" onclick="abrirModal(\'' + a.id + '\')">Editar</button>' +
+                    '<button class="btn-recusar" onclick="removerAnimal(\'' + a.id + '\')">Remover</button>' +
+                '</div>' +
+            '</div>';
+    }
+    container.innerHTML = html;
+}
+
+function abrirModal(id) {
+    var animal = lerLS().filter(function(a) { return a.id === id; })[0];
+    if (!animal) return;
+
+    document.getElementById('edit-id').value        = animal.id;
+    document.getElementById('edit-nome').value      = animal.nome;
+    document.getElementById('edit-especie').value   = animal.especie;
+    document.getElementById('edit-porte').value     = animal.porte;
+    document.getElementById('edit-descricao').value = animal.descricao;
+    document.getElementById('modal-edicao').style.display = 'flex';
+}
+
+function fecharModal() {
+    document.getElementById('modal-edicao').style.display = 'none';
+}
+
+function salvarEdicao() {
+    var id    = document.getElementById('edit-id').value;
+    var nome  = document.getElementById('edit-nome').value.trim();
+    var esp   = document.getElementById('edit-especie').value;
+    var porte = document.getElementById('edit-porte').value;
+    var desc  = document.getElementById('edit-descricao').value.trim();
+
+    if (!nome || !esp || !porte || !desc) { alert('Preencha todos os campos.'); return; }
+
+    var lista = lerLS().map(function(a) {
+        return a.id === id ? { id: id, nome: nome, especie: esp, porte: porte, descricao: desc } : a;
+    });
+    salvarLS(lista);
+    fecharModal();
+    renderizarLista();
+}
+
+function removerAnimal(id) {
+    if (!confirm('Deseja remover este animal?')) return;
+    salvarLS(lerLS().filter(function(a) { return a.id !== id; }));
+    renderizarLista();
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function injetarCrudUI() {
+    migrarAnimaisFixos();
+
+    if (!document.getElementById('modal-edicao')) {
+        var modal = document.createElement('div');
+        modal.id = 'modal-edicao';
+        modal.style.cssText =
+            'display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);' +
+            'z-index:999;align-items:center;justify-content:center;padding:16px;';
+        modal.innerHTML =
+            '<div style="background:#fff;border-radius:12px;padding:24px;width:100%;max-width:460px;' +
+                    'box-shadow:0 8px 32px rgba(0,0,0,.18);">' +
+                '<p style="font-weight:700;font-size:17px;margin:0 0 16px;">Editar Animal</p>' +
+                '<input type="hidden" id="edit-id">' +
+                '<div class="grupo"><label>Nome do animal</label>' +
+                    '<input type="text" id="edit-nome"></div>' +
+                '<div class="grupo"><label>Espécie</label>' +
+                    '<select id="edit-especie">' +
+                        '<option value="">Selecione</option>' +
+                        '<option>Cachorro</option><option>Gato</option><option>Outro</option>' +
+                    '</select></div>' +
+                '<div class="grupo"><label>Porte</label>' +
+                    '<select id="edit-porte">' +
+                        '<option value="">Selecione</option>' +
+                        '<option>Pequeno</option><option>Médio</option><option>Grande</option>' +
+                    '</select></div>' +
+                '<div class="grupo"><label>Descrição</label>' +
+                    '<textarea id="edit-descricao"></textarea></div>' +
+                '<div style="display:flex;gap:10px;margin-top:8px;">' +
+                    '<button class="btn-principal" onclick="salvarEdicao()" style="flex:1;">Salvar</button>' +
+                    '<button class="btn-recusar" onclick="fecharModal()" style="flex:1;padding:10px;">Cancelar</button>' +
+                '</div>' +
+            '</div>';
+        modal.addEventListener('click', function(e) { if (e.target === modal) fecharModal(); });
+        document.body.appendChild(modal);
+    }
+
+    var cardAtivos = document.getElementById('card-animais-ativos');
+    if (cardAtivos) {
+        var tituloEl = cardAtivos.querySelector('.secao-card-titulo');
+        if (tituloEl) {
+            var container = document.createElement('div');
+            container.id = 'lista-animais-ls';
+            cardAtivos.innerHTML = '';
+            if (tituloEl) cardAtivos.appendChild(tituloEl);
+            cardAtivos.appendChild(container);
+        }
+    } else {
+        if (!document.getElementById('lista-animais-ls')) {
+            var secao = document.createElement('div');
+            secao.className = 'secao-card';
+            secao.innerHTML =
+                '<p class="secao-card-titulo">Animais Ativos</p>' +
+                '<div id="lista-animais-ls"></div>';
+            var cardCadastro = document.querySelector('.secao-card');
+            if (cardCadastro && cardCadastro.parentNode) {
+                cardCadastro.parentNode.insertBefore(secao, cardCadastro.nextSibling);
+            } else {
+                document.querySelector('main').appendChild(secao);
+            }
+        }
+    }
+    renderizarLista();
+}
