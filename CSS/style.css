@@ -863,7 +863,6 @@ main {
 }
 .btn-sair:hover { background: #fdecea; }
 
-/* ── BOTTOM NAV ── */
 .bottom-nav {
     position: fixed;
     bottom: 0; left: 0; right: 0;
