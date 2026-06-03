@@ -73,8 +73,9 @@ function aplicarSidebar(usuario) {
         ],
         ong: [
             { href: 'ong.html',         icon: '⌂', label: 'Painel ONG' },
-            { href: 'ong-adocoes.html',      icon: '♡', label: 'Animais Cadastrados' },
+            { href: 'ong-animais.html',      icon: '♡', label: 'Animais Cadastrados' },
             { href: 'ong-denuncias.html',    icon: '⚠', label: 'Denúncias Recebidas' },
+             { href: 'ong-adocoes.html',    icon: '⚠', label: 'Adoções Recebidas' },
             { href: 'ouvidoria.html',   icon: '◱', label: 'Ouvidoria' },
             { href: 'configuracao.html',icon: '⚙', label: 'Configuração' },
             { href: 'perfil.html',      icon: '○', label: usuario.nome, classe: 'sidebar-perfil' }
