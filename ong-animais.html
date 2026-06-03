@@ -46,32 +46,9 @@
             <button class="btn-principal" onclick="cadastrarAnimal()">Cadastrar Animal</button>
             <p id="msg-cadastro" class="msg-sucesso" hidden>&#10003; Animal cadastrado com sucesso!</p>
         </div>
-        <div class="secao-card">
+        <div class="secao-card" id="card-animais-ativos">
             <p class="secao-card-titulo">Animais Ativos</p>
-            <div class="painel-item">
-                <div class="painel-info"><strong>Rex</strong><span>Cachorro · Médio · Disponível</span></div>
-                <div class="painel-acoes"><button class="btn-aceitar">Editar</button><button class="btn-recusar" onclick="recusar(this)">Remover</button></div>
-            </div>
-            <div class="painel-item">
-                <div class="painel-info"><strong>Mel</strong><span>Gata · Pequena · Disponível</span></div>
-                <div class="painel-acoes"><button class="btn-aceitar">Editar</button><button class="btn-recusar" onclick="recusar(this)">Remover</button></div>
-            </div>
-            <div class="painel-item">
-                <div class="painel-info"><strong>Bolinha</strong><span>Cachorro · Grande · Disponível</span></div>
-                <div class="painel-acoes"><button class="btn-aceitar">Editar</button><button class="btn-recusar" onclick="recusar(this)">Remover</button></div>
-            </div>
-            <div class="painel-item">
-                <div class="painel-info"><strong>Luna</strong><span>Gata · Filhote · Disponível</span></div>
-                <div class="painel-acoes"><button class="btn-aceitar">Editar</button><button class="btn-recusar" onclick="recusar(this)">Remover</button></div>
-            </div>
-            <div class="painel-item">
-                <div class="painel-info"><strong>Thor</strong><span>Cachorro · Grande · Disponível</span></div>
-                <div class="painel-acoes"><button class="btn-aceitar">Editar</button><button class="btn-recusar" onclick="recusar(this)">Remover</button></div>
-            </div>
-            <div class="painel-item" style="border-bottom:none;">
-                <div class="painel-info"><strong>Nina</strong><span>Cachorra · Pequena · Disponível</span></div>
-                <div class="painel-acoes"><button class="btn-aceitar">Editar</button><button class="btn-recusar" onclick="recusar(this)">Remover</button></div>
-            </div>
+            <div id="lista-animais-ls"></div>
         </div>
     </main>
     <nav class="bottom-nav">
