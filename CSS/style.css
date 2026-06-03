@@ -1,15 +1,3 @@
-/* =============================================
-   ARCA – Projeto UVV / Prefeitura de Serra-ES
-   style.css
-   =============================================
-
-   VARIÁVEIS: todas as cores em :root.
-   ESTRUTURA: header fixo + main com padding
-              para não sobrepor header/bottom-nav.
-   REUTILIZAÇÃO: .card, .animal-card, .filtro-*,
-                 .btn-* funcionam em qualquer página.
-   ============================================= */
-
 :root {
     --verde:        #1a6b3c;
     --azul:         #1a3f6b;
@@ -45,7 +33,6 @@ body {
     min-height: 100vh;
 }
 
-/* ── HEADER ── */
 header {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -93,7 +80,6 @@ header button:hover { background: var(--fundo); }
 }
 .header-icon:hover { color: var(--verde); }
 
-/* ── SIDEBAR ── */
 #sidebar {
     position: fixed;
     top: 0; left: 0;
@@ -143,7 +129,6 @@ header button:hover { background: var(--fundo); }
     padding-left: 32px;
 }
 
-/* Perfil fica sempre no fundo da sidebar */
 .sidebar-perfil {
     margin-top: auto !important;
     border-top: 2px solid var(--borda) !important;
@@ -152,7 +137,6 @@ header button:hover { background: var(--fundo); }
     font-weight: 700 !important;
 }
 
-/* Overlay escuro atrás da sidebar */
 #sidebar-overlay {
     display: none;
     position: fixed;
@@ -162,14 +146,14 @@ header button:hover { background: var(--fundo); }
 }
 #sidebar-overlay.active { display: block; }
 
-/* ── MAIN ── */
+
 main {
     max-width: 800px;
     margin: 0 auto;
     padding: 28px 16px 12px;
 }
 
-/* ── SEÇÃO DE BOAS-VINDAS ── */
+
 .welcome {
     margin-bottom: 24px;
     padding-bottom: 16px;
@@ -183,14 +167,12 @@ main {
 }
 .welcome p { color: var(--texto-suave); }
 
-/* ── FEED (cards de notícia) ── */
 .feed {
     display: flex;
     flex-direction: column;
     gap: var(--gap);
 }
 
-/* ── CARD (news) ── */
 .card {
     display: flex;
     justify-content: space-between;
@@ -237,7 +219,6 @@ main {
 }
 .card-img img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ── BARRA DE FILTRO ── */
 .filter-bar {
     margin-bottom: 16px;
 }
@@ -261,7 +242,6 @@ main {
     color: var(--verde);
 }
 
-/* ── PAINEL DE FILTROS ── */
 .filtros {
     background: var(--branco);
     border: 1px solid var(--borda);
@@ -273,6 +253,9 @@ main {
     gap: 16px;
 }
 
+.filtros[hidden] {
+    display: none;
+}
 .filtro-grupo { display: flex; flex-direction: column; gap: 8px; }
 
 .filtro-label {
@@ -285,7 +268,6 @@ main {
 
 .filtro-opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* Cada opção de filtro vira um chip clicável */
 .filtro-chip {
     display: flex;
     align-items: center;
@@ -352,7 +334,6 @@ main {
 }
 .btn-limpar:hover { color: var(--perigo); }
 
-/* ── GRADE DE ANIMAIS ── */
 .grade-animais {
     display: grid;
     grid-template-columns: 1fr 1fr;
