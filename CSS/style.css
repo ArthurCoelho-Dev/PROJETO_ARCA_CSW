@@ -27,7 +27,6 @@ body {
     font-family: var(--fonte-corpo);
     font-size: 16px;
     line-height: 1.6;
-    /* espaço para header e bottom-nav fixos */
     padding-top: var(--header-h);
     padding-bottom: var(--bottom-h);
     min-height: 100vh;
@@ -378,7 +377,6 @@ main {
 }
 .animal-info span { font-size: 0.8rem; color: var(--texto-suave); }
 
-/* ── PERFIL DO ANIMAL ── */
 .animal-hero {
     width: 100%;
     aspect-ratio: 4/3;
@@ -448,7 +446,6 @@ main {
     margin-bottom: 24px;
 }
 
-/* Compatibilidade */
 .compat-lista {
     display: flex;
     flex-direction: column;
@@ -473,7 +470,6 @@ main {
 }
 .compat-dot.on { background: var(--verde); }
 
-/* Botão principal de ação */
 .btn-principal {
     display: block;
     width: 100%;
@@ -492,7 +488,6 @@ main {
 }
 .btn-principal:hover { background: #122e52; }
 
-/* ── FORMULÁRIOS GERAIS (agendamento, denúncia, login) ── */
 .pagina-titulo {
     font-family: var(--fonte-titulo);
     font-size: 1.8rem;
@@ -544,7 +539,6 @@ main {
 .grupo textarea:focus { border-color: var(--verde); }
 .grupo textarea { resize: vertical; min-height: 100px; }
 
-/* Checkbox estilo lista */
 .check-lista {
     display: flex;
     flex-direction: column;
@@ -590,7 +584,6 @@ main {
     accent-color: var(--verde);
 }
 
-/* Radio tipo bloco */
 .radio-bloco {
     display: flex;
     flex-direction: column;
@@ -627,7 +620,6 @@ main {
     font-weight: 600;
 }
 
-/* ── TELA DE CONFIRMAÇÃO / SUCESSO ── */
 .tela-sucesso {
     text-align: center;
     padding: 40px 20px;
@@ -652,7 +644,6 @@ main {
 }
 .tela-sucesso p { color: var(--texto-suave); margin-bottom: 32px; }
 
-/* Etapas de progresso */
 .etapas {
     display: flex;
     justify-content: center;
@@ -711,7 +702,6 @@ main {
     margin-bottom: 24px;
 }
 
-/* ── LOGIN / CADASTRO ── */
 .form-login {
     max-width: 400px;
     margin: 0 auto;
@@ -783,7 +773,6 @@ main {
 .link-senha a { color: var(--texto-suave); text-decoration: none; }
 .link-senha a:hover { color: var(--verde); }
 
-/* ── PERFIL ── */
 .perfil-header {
     display: flex;
     align-items: center;
@@ -902,17 +891,12 @@ main {
 .bottom-nav a:hover,
 .bottom-nav a.active { color: var(--verde); }
 
-/* ── RESPONSIVO ── */
 @media (max-width: 500px) {
     .card { flex-direction: column-reverse; }
     .card-img { width: 100%; height: 160px; }
     .grade-animais { grid-template-columns: 1fr 1fr; gap: 10px; }
 }
 
-
-/* ── CONFIGURAÇÃO ── */
-
-/* Item genérico de linha (conta, sobre) */
 .config-item {
     display: flex;
     align-items: center;
@@ -957,7 +941,6 @@ main {
 }
 .config-editar:hover { text-decoration: underline; }
 
-/* Linha com toggle (notificações, privacidade) */
 .config-check {
     display: flex;
     align-items: center;
@@ -969,7 +952,6 @@ main {
 }
 .config-check input[type="checkbox"] { display: none; }
 
-/* Toggle visual estilo switch */
 .toggle-visual {
     flex-shrink: 0;
     width: 44px;
@@ -998,7 +980,6 @@ main {
     left: 23px;
 }
 
-/* ── LOGIN: label oculto SISTEMA WEB ── */
 .label-sistema {
     display: none;
 }
@@ -1014,8 +995,6 @@ main {
     text-align: center;
 }
 
-
-/* ── PAINÉIS ONG / PREFEITURA ── */
 
 .painel-resumo {
     display: grid;
@@ -1134,8 +1113,6 @@ main {
     margin-top: 10px;
 }
 
-
-/* ── NOME DO USUÁRIO NO HEADER ── */
 .header-nome {
     font-size: 0.78rem;
     font-weight: 700;
@@ -1167,8 +1144,6 @@ main {
 }
 .header-icon:hover { background: var(--azul); }
 
-
-/* ── OUVIDORIA ── */
 .ouvidoria-item {
     display: flex;
     align-items: flex-start;
