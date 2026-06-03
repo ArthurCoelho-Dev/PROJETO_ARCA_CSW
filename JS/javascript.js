@@ -232,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('tela-revisao').style.display = 'block';
         });
     }
+    if (getPagina() === 'ong-animais.html') injetarCrudUI();
 });
 
 function fazerLogin() {
@@ -350,29 +351,6 @@ function recusar(btn) {
     item.querySelector('.painel-acoes').innerHTML = '<span class="status-badge status-aberto">Recusado</span>';
 }
 
-function cadastrarAnimal() {
-    const nome  = document.getElementById('novo-nome').value.trim();
-    const esp   = document.getElementById('nova-especie').value;
-    const porte = document.getElementById('novo-porte').value;
-    const desc  = document.getElementById('nova-descricao').value.trim();
-    const msg   = document.getElementById('msg-cadastro');
-
-    if (!nome || !esp || !porte || !desc) {
-        alert('Preencha todos os campos antes de cadastrar.');
-        return;
-    }
-
-    document.getElementById('novo-nome').value      = '';
-    document.getElementById('nova-especie').value   = '';
-    document.getElementById('novo-porte').value     = '';
-    document.getElementById('nova-descricao').value = '';
-
-    msg.hidden = false;
-    setTimeout(() => { msg.hidden = true; }, 3000);
-
-    const total = document.getElementById('total-animais');
-    if (total) total.textContent = parseInt(total.textContent) + 1;
-}
 
 function irParaRevisao() {
     document.getElementById('tela-form').style.display = 'none';
